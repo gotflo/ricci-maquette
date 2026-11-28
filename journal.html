@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Texture News, le journal capillaire | RICCI</title>
+<meta name="description" content="Texture News, le journal capillaire de RICCI : histoire des cheveux afro, fibre capillaire, hydratation, nutrition, rétention de longueur, routines et ingrédients.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="journal">
+<script src="assets/js/icones.js"></script>
+<main id="contenu">
+  <section class="wrap">
+    <header class="masthead">
+      <p class="eyebrow">Le journal capillaire RICCI</p>
+      <h1 class="display-xl">Texture <em>News</em></h1>
+      <p class="lead" style="max-width:620px">Notre cheveu a une histoire. Ici, on va la raconter : l'histoire des cheveux afro, la fibre, l'hydratation, les routines et les gestes qui font la différence.</p>
+      <div class="masthead__meta"><span>Numéro 01</span><span>Automne 2026</span><span>Chicoutimi, Saguenay</span></div>
+    </header>
+  </section>
+
+  <section class="section--tight wrap">
+    <article class="feature-wide" data-reveal>
+      <div class="media"><img src="medias/images/ricci-campagne-profil-en-mouvement.webp" alt="Profil d'une femme aux cheveux naturels en mouvement" style="object-position:42% center"><button class="play-pill" type="button" data-film="03-texture-news-reel"><span class="play-dot"><svg class="i" aria-hidden="true"><use href="#i-lecture"/></svg></span> Regarder le film, 0:18</button></div>
+      <div class="stack" style="--gap:20px">
+        <span class="badge badge--gold">À la une</span>
+        <p class="eyebrow">Histoire des cheveux afro · Vidéo et article</p>
+        <a href="article.html" class="display-m" style="display:block;font-size:clamp(34px,3.4vw,50px)">Aux racines de la couronne : une brève histoire des cheveux afro</a>
+        <p class="muted">Des coiffures comme langage aux gestes transmis de génération en génération : un premier chapitre pour comprendre d'où vient notre lien au cheveu.</p>
+        <div class="art__meta"><svg class="i" aria-hidden="true"><use href="#i-horloge"/></svg> 4 min de lecture · 12 novembre 2026</div>
+        <a class="btn btn--primary" href="article.html" style="justify-self:start">Lire l'article <svg class="i" aria-hidden="true"><use href="#i-fleche-droite"/></svg></a>
+      </div>
+    </article>
+  </section>
+
+  <section class="section--tight wrap">
+    <div class="shop-bar">
+      <div class="chips" data-filtres="#articles" role="group" aria-label="Filtrer par rubrique" id="rubriques"></div>
+    </div>
+    <div class="journal-grid" id="articles"></div>
+  </section>
+
+  <section class="section bg-cream" aria-labelledby="vid-titre">
+    <div class="wrap">
+      <div class="split-head"><div><p class="eyebrow">En vidéo</p><h2 class="display-m" id="vid-titre" style="margin-top:16px">Les gestes, <em>en mouvement.</em></h2></div><p class="muted" style="max-width:380px">Des formats courts pour voir chaque geste en vrai. Cliquez pour regarder avec le son et les sous-titres.</p></div>
+      <div class="reels" data-films="03-texture-news-reel,04-rituel-maison-reel,05-prendre-soin-reel,01-ricci-couronne-reel"></div>
+    </div>
+  </section>
+</main>
+<script src="assets/js/donnees.js"></script>
+<script>
+  (function () {
+    const rub = document.getElementById('rubriques');
+    rub.innerHTML = '<button class="chip" type="button" data-filtre="tout" aria-pressed="true">Tout</button>' +
+      RUBRIQUES.map((r) => '<button class="chip" type="button" data-filtre="' + r + '" aria-pressed="false">' + r + '</button>').join('');
+    document.getElementById('articles').innerHTML = ARTICLES.slice(1).map((a) =>
+      '<a class="art" href="article.html" data-type="' + a.rub + '" data-reveal>' +
+      '<div class="media"><img src="' + img(a.img) + '" alt="" loading="lazy"><span class="chip chip--photo">' + a.rub + '</span>' +
+      (a.film ? '<span class="play-pill" style="left:auto;right:16px;bottom:16px;padding:6px"><span class="play-dot" style="width:36px;height:36px">' + ic('lecture') + '</span></span>' : '') + '</div>' +
+      '<div class="art__meta">' + ic('horloge') + ' ' + a.type + ' · ' + a.duree + '</div>' +
+      '<span class="art__title">' + a.titre + '</span><p class="small muted">' + a.extrait + '</p></a>').join('');
+  })();
+</script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

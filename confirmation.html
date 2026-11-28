@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commande confirmée | RICCI</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="confirmation">
+<script src="assets/js/icones.js"></script>
+<main id="contenu">
+  <section class="section wrap">
+    <div class="confirm">
+      <span class="confirm__seal"><svg class="i" aria-hidden="true"><use href="#i-coche"/></svg></span>
+      <p class="eyebrow">Commande <span data-c="no"></span></p>
+      <h1 class="display-m">Merci <span data-c="prenom"></span>, votre commande <em>est bien reçue.</em></h1>
+      <p class="lead">Un courriel de confirmation vient d'être envoyé à <b data-c="courriel"></b>. Vous pouvez aussi nous écrire sur WhatsApp en indiquant votre numéro de commande.</p>
+      <div data-c-statut></div>
+    </div>
+  </section>
+  <section class="wrap" style="padding-bottom:120px">
+    <div class="two-col">
+      <div class="panel">
+        <h2 class="h3" style="margin-bottom:24px">La suite</h2>
+        <ol class="timeline" style="list-style:none;padding:0;margin:0" data-c-paiement></ol>
+        <ol class="timeline" style="list-style:none;padding:0;margin:0" data-c-reception></ol>
+      </div>
+      <div class="panel">
+        <h2 class="h3" style="margin-bottom:20px">Récapitulatif</h2>
+        <div class="summary__items" data-c-recap></div>
+        <div class="summary__total" style="margin-top:20px;padding-top:20px;border-top:1px solid var(--line)"><span>Total payé ou à payer</span><span data-c="total"></span></div>
+        <div class="row" style="margin-top:28px"><a class="btn btn--primary btn--m" href="journal.html">Lire Texture News <svg class="i"><use href="#i-fleche-droite"/></svg></a><a class="btn btn--secondary btn--m" href="https://wa.me/15814470450"><svg class="i"><use href="#i-whatsapp"/></svg> Une question ?</a></div>
+      </div>
+    </div>
+  </section>
+  <!-- Aperçu du courriel -->
+  <section class="section bg-cream" aria-labelledby="mail-titre">
+    <div class="wrap two-col two-col--mail">
+      <div class="stack" style="--gap:20px"><p class="eyebrow">Notification</p><h2 class="display-m" id="mail-titre">Le courriel que <em>vous recevez.</em></h2><p class="muted">Clair, en français, avec les coordonnées officielles : le numéro de commande, le récapitulatif, le mode de réception et les instructions de paiement si nécessaire.</p></div>
+      <div class="panel" style="padding:0;overflow:hidden;box-shadow:var(--shadow)">
+        <div style="padding:14px 20px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)"><b style="color:var(--ink)">RICCI</b> &lt;contact@riccicosmetics.ca&gt; · Objet : Votre commande <span data-c="no"></span> est confirmée</div>
+        <div style="padding:36px;display:grid;gap:18px;background:var(--paper)">
+          <div class="logo" style="justify-items:start"><span class="logo__word" style="font-size:24px">RICCI</span><span class="logo__sub">Soins capillaires</span></div>
+          <p class="h3">Bonjour <span data-c="prenom"></span>,</p>
+          <p class="small">Merci pour votre confiance. Votre commande <b data-c="no"></b> a bien été enregistrée. Nous la préparons avec attention et vous écrivons dès qu'elle est prête.</p>
+          <div style="padding:16px;border-radius:14px;background:var(--ivory);border:1px solid var(--line);font-size:13px;display:grid;gap:6px"><b>Ramassage local à Chicoutimi</b><span class="muted">Point de retrait RICCI · mardi au samedi, 10 h à 18 h · adresse transmise quand la commande est prête.</span></div>
+          <p class="small muted">Une question ? Répondez simplement à ce courriel ou écrivez-nous sur WhatsApp au +1 581 447-0450.</p>
+          <p style="font:300 italic 22px/1.2 var(--serif);color:var(--gold-deep)">Plus qu'un soin, une couronne.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="assets/js/donnees.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Trouver ma routine | RICCI</title>
+<meta name="description" content="Quatre questions pour recevoir une routine RICCI adaptée à votre texture, à vos besoins et à votre rythme.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="routine">
+<script src="assets/js/icones.js"></script>
+<main id="contenu">
+  <section class="section--tight wrap" style="padding-top:56px;text-align:center">
+    <div class="stack" style="--gap:20px;justify-items:center;display:grid">
+      <span class="badge badge--gold">Diagnostic en 1 minute</span>
+      <h1 class="display-l">Trouver <em>ma routine.</em></h1>
+      <p class="lead" style="max-width:620px">Quatre questions sur votre texture, vos besoins et votre rythme. À la fin, une routine claire avec les soins qui vous conviennent.</p>
+    </div>
+  </section>
+  <section class="wrap" style="padding-bottom:120px">
+    <div class="quiz" id="quiz" aria-live="polite"></div>
+  </section>
+</main>
+<script src="assets/js/donnees.js"></script>
+<script>
+(function () {
+  const Q = [
+    { t: "Pour qui est cette routine ?", o: [["moi", "Pour moi", "accueil-mobile"], ["enfant", "Pour mon enfant", "famille"], ["famille", "Pour toute la famille", "tn-geste"]] },
+    { t: "Comment décririez-vous vos cheveux ?", o: [["boucles", "Bouclés", "profil"], ["frises", "Frisés", "matiere-cheveux"], ["crepus", "Crépus", "meches"], ["courts", "Courts", "courts"]] },
+    { t: "Quel est votre besoin principal ?", o: [["hydrater", "Des cheveux plus souples et hydratés", "creme-paume"], ["pointes", "Des pointes nourries et moins de casse", "matiere-huile"], ["demeler", "Un démêlage plus facile", "demelage"], ["complet", "Une routine complète, simplement", "kit-lin"]] },
+    { t: "À quel rythme prenez-vous soin de vos cheveux ?", o: [["quotidien", "Un peu chaque jour", "satin"], ["semaine", "Deux ou trois fois par semaine", "vanille"], ["weekend", "Un grand soin le week-end", "portrait-huile"]] },
+  ];
+  const rep = [];
+  let i = 0;
+  const el = document.getElementById("quiz");
+  const opt = (q, k, txt, image) => '<button class="quiz__opt" type="button" data-k="' + k + '" aria-pressed="' + (rep[q] === k) + '"><span class="media"><img src="' + img(image) + '" alt=""></span><strong>' + txt + "</strong></button>";
+  function question() {
+    const q = Q[i];
+    el.innerHTML = '<div class="quiz__bar"><i style="width:' + ((i + 1) / (Q.length + 1)) * 100 + '%"></i></div>' +
+      '<p class="eyebrow">Question ' + (i + 1) + " sur " + Q.length + '</p><h2 class="display-m" style="margin-top:12px;font-size:clamp(30px,3vw,44px)">' + q.t + "</h2>" +
+      '<div class="quiz__opts">' + q.o.map((o) => opt(i, o[0], o[1], o[2])).join("") + "</div>" +
+      '<div class="quiz__nav"><button class="btn btn--secondary btn--m" type="button" data-prev ' + (i === 0 ? "disabled" : "") + ">" + ic("fleche-gauche") + " Retour</button><span class=\"xs muted\">Vos réponses restent sur votre appareil.</span></div>";
+  }
+  function resultat() {
+    const besoin = rep[2];
+    const id = besoin === "hydrater" || besoin === "demeler" ? "creme" : besoin === "pointes" ? "huile" : "kit";
+    const p = PRODUITS[id];
+    const pourQui = rep[0] === "enfant" ? "pour votre enfant" : rep[0] === "famille" ? "pour toute la famille" : "pour vous";
+    const rythme = { quotidien: "Un peu chaque jour", semaine: "Deux ou trois fois par semaine", weekend: "Un grand soin le week-end" }[rep[3]];
+    const etapes = id === "huile"
+      ? ["Le soir, quelques gouttes d'huile sur les longueurs et les pointes.", "Massez délicatement le cuir chevelu avec une petite quantité.", "Protégez vos cheveux la nuit avec un foulard en satin."]
+      : id === "creme"
+        ? ["Sur cheveux propres, secs ou humides, séparez en sections.", "Appliquez une quantité adaptée de crème des longueurs vers les pointes.", rep[2] === "demeler" ? "Démêlez des pointes vers les racines avec un peigne à dents larges." : "Coiffez en douceur : vanilles, tresses ou définition."]
+        : ["Hydratez : la crème sur les longueurs et les pointes.", "Nourrissez : quelques gouttes d'huile pour sceller.", "Coiffez en douceur, puis protégez la nuit avec du satin."];
+    el.innerHTML = '<div class="quiz__bar"><i style="width:100%"></i></div>' +
+      '<div class="result"><div>' + ricciCarte(p) + '</div><div class="stack" style="--gap:22px">' +
+      '<p class="eyebrow">Votre routine RICCI</p><h2 class="display-m" style="font-size:clamp(32px,3vw,46px)">' + p.court + " " + pourQui + ", <em>en trois gestes.</em></h2>" +
+      '<p class="muted">Rythme conseillé : ' + rythme.toLowerCase() + ". Adaptez la quantité à la longueur et à la densité de vos cheveux.</p>" +
+      '<ol class="result__steps" style="padding:0;margin:0">' + etapes.map((e) => "<li>" + e + "</li>").join("") + "</ol>" +
+      '<div class="row"><button class="btn btn--primary" type="button" data-add="' + p.id + '">' + ic("sac") + " Ajouter " + p.court.toLowerCase() + " au panier</button>" +
+      (id !== "kit" ? '<a class="btn btn--secondary" href="produit.html?p=kit">Voir le kit à 40 $</a>' : "") + "</div>" +
+      '<div class="note">' + ic("journal") + '<span>À lire pour aller plus loin : <a href="article.html" style="text-decoration:underline">Démêler sans casser : ce que la fibre nous apprend</a>.</span></div>' +
+      '<button class="link" type="button" data-restart style="justify-self:start"><span>Recommencer le diagnostic</span>' + ic("fleche-gauche") + "</button></div></div>";
+  }
+  el.addEventListener("click", (e) => {
+    const o = e.target.closest(".quiz__opt");
+    if (o) { rep[i] = o.dataset.k; i++; setTimeout(() => (i < Q.length ? question() : resultat()), 180); o.setAttribute("aria-pressed", "true"); }
+    if (e.target.closest("[data-prev]") && i > 0) { i--; question(); }
+    if (e.target.closest("[data-restart]")) { rep.length = 0; i = 0; question(); }
+  });
+  window.addEventListener("load", question);
+})();
+</script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

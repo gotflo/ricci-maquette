@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Boutique | RICCI</title>
+<meta name="description" content="La boutique RICCI : crème hydratante & nourrissante 200 mL, huile capillaire fortifiante 100 mL et kit capillaire à 40 $. Ramassage local gratuit à Chicoutimi.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="boutique">
+<script src="assets/js/icones.js"></script>
+<main id="contenu">
+  <section class="page-hero">
+    <div class="page-hero__frame" style="align-items:center;justify-items:end;min-height:520px">
+      <img src="medias/images/ricci-campagne-kit-sur-lin.webp" alt="Le duo RICCI posé sur un linge de lin" style="object-position:20% center">
+      <div style="position:absolute;inset:0;background:linear-gradient(270deg,rgba(251,248,243,.94) 0%,rgba(251,248,243,.6) 42%,rgba(251,248,243,0) 68%)"></div>
+      <div class="page-hero__content" style="max-width:600px">
+        <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><svg class="i" aria-hidden="true"><use href="#i-chevron-droite"/></svg><span aria-current="page">Boutique</span></nav>
+        <p class="eyebrow">La boutique RICCI</p>
+        <h1 class="display-l">Des soins pour <em>chaque couronne.</em></h1>
+        <p class="lead">Trois références pensées pour les cheveux crépus, frisés et bouclés. Commandez en ligne, récupérez à Chicoutimi ou faites-vous livrer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight wrap">
+    <div class="shop-bar">
+      <div class="chips" data-filtres="#grille" role="group" aria-label="Filtrer les produits">
+        <button class="chip" type="button" data-filtre="tout" aria-pressed="true">Tout · 3</button>
+        <button class="chip" type="button" data-filtre="Crème" aria-pressed="false">Crèmes</button>
+        <button class="chip" type="button" data-filtre="Huile" aria-pressed="false">Huiles</button>
+        <button class="chip" type="button" data-filtre="Kit" aria-pressed="false">Kits</button>
+      </div>
+      <div class="row small muted"><svg class="i i--s" aria-hidden="true"><use href="#i-filtre"/></svg> Trier : <b style="color:var(--ink)">Recommandés</b></div>
+    </div>
+    <div class="prod-grid" id="grille" data-grille-produits></div>
+  </section>
+
+  <!-- Comparatif -->
+  <section class="section wrap" aria-labelledby="comp-titre">
+    <div class="split-head"><div><p class="eyebrow">Bien choisir</p><h2 class="display-m" id="comp-titre" style="margin-top:16px">Quel soin pour <em>quel besoin ?</em></h2></div><a class="btn btn--secondary btn--m" href="routine.html"><svg class="i" aria-hidden="true"><use href="#i-eclat"/></svg> Faire le diagnostic en 1 minute</a></div>
+    <div class="compare" role="table" aria-label="Comparatif des soins">
+      <div class="head" role="columnheader"></div><div class="head" role="columnheader">La crème</div><div class="head" role="columnheader">L'huile</div><div class="head" role="columnheader">Le kit</div>
+      <div class="lab">Format</div><div>200 mL</div><div>100 mL</div><div>200 mL + 100 mL</div>
+      <div class="lab">Hydrater</div><div class="yes"><svg class="i"><use href="#i-coche"/></svg> Oui</div><div class="muted">Non</div><div class="yes"><svg class="i"><use href="#i-coche"/></svg> Oui</div>
+      <div class="lab">Nourrir</div><div class="yes"><svg class="i"><use href="#i-coche"/></svg> Oui</div><div class="yes"><svg class="i"><use href="#i-coche"/></svg> Oui</div><div class="yes"><svg class="i"><use href="#i-coche"/></svg> Oui</div>
+      <div class="lab">Cuir chevelu</div><div class="muted">Non</div><div class="yes"><svg class="i"><use href="#i-coche"/></svg> Massage</div><div class="yes"><svg class="i"><use href="#i-coche"/></svg> Massage</div>
+      <div class="lab">Moment</div><div>Chaque coiffage</div><div>Après la crème, le soir</div><div>Routine complète</div>
+      <div class="lab">Prix</div><div><b>24,00 $</b></div><div><b>22,00 $</b></div><div><b>40,00 $</b> <span class="badge badge--gold">-6 $</span></div>
+    </div>
+  </section>
+
+  <!-- Film achetable -->
+  <section class="wrap" style="padding-bottom:clamp(80px,10vw,140px)">
+    <div class="promo">
+      <div class="reels" data-films="02-kit-ricci-reel" style="grid-template-columns:1fr"></div>
+      <div class="stack" style="--gap:24px">
+        <p class="eyebrow">Le duo essentiel</p>
+        <h2 class="display-m">Le kit, <em>en mouvement.</em></h2>
+        <p class="lead">La crème hydratante & nourrissante et l'huile capillaire fortifiante, réunies pour une routine complète. Regardez le film, puis ajoutez le kit sans quitter la vidéo.</p>
+        <div class="row"><span class="price price--l">40,00 $</span><s class="muted">46,00 $</s><span class="badge badge--gold">Vous économisez 6 $</span></div>
+        <div class="row"><button class="btn btn--primary" type="button" data-add="kit">Commander le kit à 40 $ <svg class="i" aria-hidden="true"><use href="#i-sac"/></svg></button><button class="btn btn--secondary" type="button" data-film="02-kit-ricci-reel"><svg class="i" aria-hidden="true"><use href="#i-lecture"/></svg> Regarder le film</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Réception -->
+  <section class="section bg-cream" aria-labelledby="rec-titre">
+    <div class="wrap">
+      <div class="split-head"><div><p class="eyebrow">Recevoir sa commande</p><h2 class="display-m" id="rec-titre" style="margin-top:16px">Simple, clair, <em>sans surprise.</em></h2></div><p class="muted" style="max-width:400px">Les frais sont affichés avant la confirmation de la commande. Aucun frais caché.</p></div>
+      <div class="reception">
+        <div class="reception__card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-boutique"/></svg></span><h3 class="h4">Ramassage local</h3><p class="muted small">Point de retrait RICCI à Chicoutimi, du mardi au samedi de 10 h à 18 h. Commande prête sous 24 à 48 h.</p><span class="badge badge--success">Gratuit</span></div>
+        <div class="reception__card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-camion"/></svg></span><h3 class="h4">Livraison locale</h3><p class="muted small">Chicoutimi, Jonquière et La Baie. Livraison en 2 à 3 jours ouvrables.</p><span class="badge badge--gold">6,00 $</span></div>
+        <div class="reception__card"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-colis"/></svg></span><h3 class="h4">Expédition Québec et Canada</h3><p class="muted small">Envoi suivi par Postes Canada, en 3 à 7 jours ouvrables.</p><span class="badge badge--gold">12,00 $</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="assets/js/donnees.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

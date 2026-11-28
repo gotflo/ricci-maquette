@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panier et commande | RICCI</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="panier">
+<script src="assets/js/icones.js"></script>
+<main id="contenu" class="wrap section--tight" style="padding-top:40px">
+  <nav class="crumbs" aria-label="Fil d'Ariane" style="margin-bottom:24px"><a href="index.html">Accueil</a><svg class="i" aria-hidden="true"><use href="#i-chevron-droite"/></svg><a href="boutique.html">Boutique</a><svg class="i" aria-hidden="true"><use href="#i-chevron-droite"/></svg><span aria-current="page">Panier et commande</span></nav>
+  <h1 class="display-m" style="margin-bottom:24px">Finaliser votre <em>commande.</em></h1>
+  <ol class="progress" style="list-style:none;padding:0"><li class="is-done"><b><svg class="i i--s"><use href="#i-coche"/></svg></b> Panier</li><li class="is-current"><b>2</b> Coordonnées</li><li><b>3</b> Réception</li><li><b>4</b> Paiement</li><li><b>5</b> Confirmation</li></ol>
+
+  <form class="checkout" data-commande novalidate>
+    <div>
+      <section class="panel" aria-labelledby="p1"><div class="panel__head"><span class="panel__num">1</span><h2 class="h3" id="p1">Votre panier</h2></div><div data-lignes></div></section>
+
+      <section class="panel" aria-labelledby="p2"><div class="panel__head"><span class="panel__num">2</span><h2 class="h3" id="p2">Vos coordonnées</h2></div>
+        <div class="fields">
+          <div class="field"><label for="prenom">Prénom</label><input id="prenom" autocomplete="given-name" required value="Aïcha"><p class="field__error"><svg class="i"><use href="#i-alerte"/></svg> Indiquez votre prénom.</p></div>
+          <div class="field"><label for="nom">Nom</label><input id="nom" autocomplete="family-name" required value="Bamba"><p class="field__error"><svg class="i"><use href="#i-alerte"/></svg> Indiquez votre nom.</p></div>
+          <div class="field"><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" required placeholder="581 000-0000"><p class="field__error"><svg class="i"><use href="#i-alerte"/></svg> Indiquez un numéro de téléphone valide (10 chiffres).</p></div>
+          <div class="field"><label for="courriel">Courriel</label><input id="courriel" type="email" autocomplete="email" required value="aicha.b@exemple.ca"><p class="field__error"><svg class="i"><use href="#i-alerte"/></svg> Indiquez une adresse courriel valide.</p></div>
+          <div class="field field--full"><label for="note">Commentaire <span>(facultatif)</span></label><textarea id="note" placeholder="Une précision pour la préparation ou le retrait ?"></textarea></div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="p3"><div class="panel__head"><span class="panel__num">3</span><h2 class="h3" id="p3">Mode de réception</h2></div>
+        <div class="options">
+          <label class="option"><input type="radio" name="reception" value="retrait" checked><span class="ico"><svg class="i"><use href="#i-boutique"/></svg></span><div><strong>Ramassage local à Chicoutimi</strong><span>Prête sous 24 à 48 h · mardi au samedi, 10 h à 18 h</span></div><span class="badge badge--success">Gratuit</span></label>
+          <label class="option"><input type="radio" name="reception" value="locale"><span class="ico"><svg class="i"><use href="#i-camion"/></svg></span><div><strong>Livraison locale au Saguenay</strong><span>Chicoutimi, Jonquière, La Baie · 2 à 3 jours ouvrables</span></div><span class="badge badge--gold">6,00 $</span></label>
+          <label class="option"><input type="radio" name="reception" value="expedition"><span class="ico"><svg class="i"><use href="#i-colis"/></svg></span><div><strong>Expédition Québec et Canada</strong><span>Postes Canada, suivi inclus · 3 à 7 jours ouvrables</span></div><span class="badge badge--gold">12,00 $</span></label>
+        </div>
+        <p class="note" style="margin-top:16px"><svg class="i"><use href="#i-repere"/></svg><span>L'adresse exacte du point de retrait vous est envoyée par courriel et par message dès que la commande est prête.</span></p>
+      </section>
+
+      <section class="panel" aria-labelledby="p4"><div class="panel__head"><span class="panel__num">4</span><h2 class="h3" id="p4">Paiement</h2></div>
+        <div class="options">
+          <label class="option"><input type="radio" name="paiement" value="carte" checked><span class="ico"><svg class="i"><use href="#i-carte"/></svg></span><div><strong>Carte de crédit ou de débit</strong><span>Visa, Mastercard, American Express · Apple Pay, Google Pay</span></div><span class="badge badge--info">Sécurisé</span></label>
+          <div class="secure-field" data-pay-detail="carte"><div class="mock"><svg class="i"><use href="#i-cadenas"/></svg> Numéro de carte · MM / AA · CVC</div><p class="xs muted">Champ sécurisé fourni par le prestataire de paiement. Les données de carte ne transitent jamais par le site RICCI.</p></div>
+          <label class="option"><input type="radio" name="paiement" value="interac"><span class="ico"><svg class="i"><use href="#i-courriel"/></svg></span><div><strong>Virement Interac</strong><span>Instructions envoyées par courriel · commande préparée dès réception</span></div></label>
+          <div class="secure-field" data-pay-detail="interac" hidden><p class="small">Après la confirmation, envoyez le montant total à <b>contact@riccicosmetics.ca</b> en indiquant votre numéro de commande. La commande reste « En attente de paiement » jusqu'à la réception du virement.</p></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="summary" aria-labelledby="resume-titre">
+      <div class="panel">
+        <h2 class="h3" id="resume-titre">Récapitulatif</h2>
+        <div data-resume style="margin-top:20px"></div>
+        <details style="margin-top:20px"><summary class="small" style="cursor:pointer;font-weight:500">Vous avez un code promo ?</summary><div class="row" style="margin-top:12px;flex-wrap:nowrap"><input aria-label="Code promo" placeholder="CODE" style="flex:1;height:46px;border-radius:999px;border:1px solid var(--line);padding:0 18px;background:var(--ivory)"><button class="btn btn--secondary btn--m" type="button">Appliquer</button></div></details>
+        <button class="btn btn--primary btn--block" type="submit" data-total-btn style="margin-top:24px">Confirmer la commande</button>
+        <div class="trust"><span><svg class="i"><use href="#i-cadenas"/></svg> Paiement chiffré</span><span><svg class="i"><use href="#i-bouclier"/></svg> Données protégées</span><span><svg class="i"><use href="#i-whatsapp"/></svg> Aide sur WhatsApp</span></div>
+        <p class="xs muted" style="margin-top:14px">En confirmant, vous acceptez les <a href="politiques.html#conditions" style="text-decoration:underline">conditions de vente</a> et la <a href="politiques.html#confidentialite" style="text-decoration:underline">politique de confidentialité</a>.</p>
+      </div>
+    </aside>
+  </form>
+</main>
+<script src="assets/js/donnees.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
